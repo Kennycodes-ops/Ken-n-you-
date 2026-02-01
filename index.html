@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Be My Valentine 💖</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #ffb6c1, #d8b4ff);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .card {
+      background: white;
+      padding: 45px;
+      border-radius: 25px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+      text-align: center;
+      z-index: 2;
+    }
+
+    h1 {
+      font-size: 26px;
+      color: #ff4f9a;
+      margin-bottom: 30px;
+    }
+
+    .yes {
+      background: hotpink;
+      color: white;
+      font-weight: bold;
+      padding: 14px 36px;
+      border: none;
+      border-radius: 35px;
+      font-size: 20px;
+      cursor: pointer;
+      margin-right: 20px;
+      box-shadow: 0 8px 20px rgba(255,79,154,0.5);
+      transition: transform 0.2s;
+    }
+
+    .yes:hover {
+      transform: scale(1.1);
+    }
+
+    .no {
+      background: #f0f0f0;
+      color: #666;
+      padding: 14px 36px;
+      border: none;
+      border-radius: 35px;
+      font-size: 18px;
+      position: absolute;
+      cursor: pointer;
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: absolute;
+      bottom: -20px;
+      font-size: 20px;
+      animation: floatUp 6s linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-110vh) scale(1.5);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <h1>Mitchell 💕<br>will you be my Valentine? 💗</h1>
+
+    <button class="yes" onclick="playSong()">YES 💖</button>
+    <button class="no" id="noBtn">NO 🙈</button>
+  </div>
+
+  <!-- Love song -->
+  <audio id="loveSong">
+    <source src="love-you-from-a-distance.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    // NO button runs away 😄
+    const noBtn = document.getElementById("noBtn");
+    noBtn.addEventListener("mouseover", () => {
+      const x = Math.random() * (window.innerWidth - 120);
+      const y = Math.random() * (window.innerHeight - 60);
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    });
+
+    // Play song when YES is clicked
+    function playSong() {
+      document.getElementById("loveSong").play();
+      alert("Yaaay 💖 Happy Valentine’s!");
+    }
+
+    // Floating hearts generator
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerText = ["💖","💕","💗","❤️","💘"][Math.floor(Math.random()*5)];
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (Math.random() * 3 + 4) + "s";
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 6000);
+    }
+
+    setInterval(createHeart, 400);
+  </script>
+
+</body>
+  </html>
